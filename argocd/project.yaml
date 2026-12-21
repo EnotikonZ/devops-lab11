@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: lab11
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/EnotikonZ/devops-lab11.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: lab11
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

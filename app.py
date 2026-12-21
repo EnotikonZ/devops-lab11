@@ -8,7 +8,7 @@ def route(path):
         return 200, "OK"
 
     if path == "/":
-        version = os.getenv("APP_VERSION", "1.0")
+        version = os.getenv("APP_VERSION", "2.0")
         return 200, f"""
         <html lang="ru">
         <meta charset="UTF-8">
