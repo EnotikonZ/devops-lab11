@@ -1,5 +1,7 @@
 import unittest
+
 from app import route
+
 
 class AppTests(unittest.TestCase):
     def test_home(self):
