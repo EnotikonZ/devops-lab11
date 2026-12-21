@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab11-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab11-app
+  template:
+    metadata:
+      labels:
+        app: lab11-app
+    spec:
+      containers:
+        - name: app
+          image: enotikon/devops-lab11:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5

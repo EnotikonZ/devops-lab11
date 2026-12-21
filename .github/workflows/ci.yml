@@ -1,4 +1,4 @@
-name: CI
+name: CI-CD
 on: [push, pull_request]
 jobs:
   lint:
@@ -27,3 +27,29 @@ jobs:
       - run: curl -fsS --retry 10 --retry-all-errors --retry-delay 2 --max-time 5 http://127.0.0.1:8080/health
       - if: failure()
         run: docker logs lab11-test
+  publish:
+    needs: [lint, unit-test, build-test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: lab11-publish
+    steps:
+      - uses: actions/checkout@v6
+      - name: Login to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      - name: Build and push image
+        run: |
+          docker build -t enotikon/devops-lab11:$GITHUB_SHA .
+          docker push enotikon/devops-lab11:$GITHUB_SHA
+      - name: Update Kubernetes manifest
+        run: |
+          sed -i "s|image: enotikon/devops-lab11:.*|image: enotikon/devops-lab11:$GITHUB_SHA|" k8s/deployment.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add k8s/deployment.yaml
+          git commit -m "Deploy $GITHUB_SHA"
+          git push
