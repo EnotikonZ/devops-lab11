@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: enotikon/devops-lab11:ccadd0618903803d214289476e899bf30351503e
+          image: enotikon/devops-lab11:475c597273b08034191075786dc6fa9e4accc4d8
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
