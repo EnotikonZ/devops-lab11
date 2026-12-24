@@ -3,9 +3,10 @@ kind: Service
 metadata:
   name: lab11-app
 spec:
-  type: ClusterIP
+  type: NodePort
   selector:
     app: lab11-app
   ports:
     - port: 80
       targetPort: 8080
+      nodePort: 30080
