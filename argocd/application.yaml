@@ -7,7 +7,7 @@ spec:
   project: lab11
   source:
     repoURL: https://github.com/EnotikonZ/devops-lab11.git
-    targetRevision: main
+    targetRevision: release
     path: k8s
   destination:
     server: https://kubernetes.default.svc
